@@ -12,7 +12,8 @@ interface Props {
 export default function MapaLocal({ latitude, longitude, titulo, descricao }: Props) {
   return (
     <MapView
-      style={{ width: "100%", height: 300, marginTop: 20, borderRadius: 12 }}
+      userInterfaceStyle="dark"
+      style={{ width: "100%", height: 300, marginTop: 20, borderRadius: 16 }}
       initialRegion={{
         latitude,
         longitude,

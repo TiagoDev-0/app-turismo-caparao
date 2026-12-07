@@ -1,42 +1,50 @@
-// Cores extraídas diretamente do arquivo Figma (camadas de gradiente e
-// fundo nomeadas com o próprio hex: "#22C1C3 -> #5B4CCB", "#EDF1F6",
-// "#F4F6F9"). As demais (categorias, dificuldade, texto) foram
-// aproximadas visualmente a partir dos prints, na ausência de acesso
-// ao Dev Mode do Figma — ver ressalva no relatório final.
+// Paleta "Pedra Menina": azul-marinho profundo + verde-turquesa, seguindo
+// a arte de referência do app. Os nomes das chaves foram preservados
+// (fundo, superficie, texto.*, primaria...) para que as telas que já
+// consumiam o tema herdem o novo visual sem mudanças estruturais.
 export const colors = {
+  // Fundo das telas (gradiente sutil de cima para baixo).
   gradiente: {
-    inicio: "#22C1C3",
-    fim: "#5B4CCB",
+    inicio: "#0E2240",
+    fim: "#07111F",
   },
 
-  fundo: "#F4F6F9",
-  superficie: "#FFFFFF",
-  superficieAlternativa: "#EDF1F6",
+  fundo: "#0A1628",
+  superficie: "#112340", // cards, barra de busca, abas
+  superficieAlternativa: "#183052", // placeholders, estados pressionados
 
   texto: {
-    primario: "#1A1A2E",
-    secundario: "#6B7280",
+    primario: "#F3F7FB",
+    secundario: "#93A8C2",
     sobreGradiente: "#FFFFFF",
-    sobreGradienteSecundario: "rgba(255,255,255,0.85)",
+    sobreGradienteSecundario: "rgba(255,255,255,0.72)",
+    // Texto escuro para usar SOBRE a cor primária (botões preenchidos).
+    sobrePrimaria: "#06182B",
   },
 
-  primaria: "#22C1C3",
-  secundaria: "#5B4CCB",
-  perigo: "#EF4444",
-  avaliacao: "#F5A623",
+  primaria: "#34D8A0", // verde-menta da marca
+  secundaria: "#1FA9A6", // turquesa (fim do gradiente da logo)
+  perigo: "#F87171",
+  avaliacao: "#F5B544",
 
   categorias: {
-    trilhas: "#22C55E",
-    cachoeiras: "#0EA5E9",
-    restaurantes: "#F97316",
-    hospedagens: "#78716C",
+    trilhas: "#4ADE80",
+    cachoeiras: "#38BDF8",
+    restaurantes: "#FB923C",
+    hospedagens: "#A78BFA",
   },
 
   dificuldade: {
-    facil: "#22C55E",
-    moderado: "#F59E0B",
-    dificil: "#EF4444",
+    facil: "#4ADE80",
+    moderado: "#FBBF24",
+    dificil: "#F87171",
   },
 
-  borda: "#E5E7EB",
+  borda: "rgba(255,255,255,0.10)",
+
+  // Véus escuros aplicados sobre fotos para garantir contraste do texto.
+  veu: {
+    topo: "rgba(7,17,31,0)",
+    base: "rgba(7,17,31,0.88)",
+  },
 };

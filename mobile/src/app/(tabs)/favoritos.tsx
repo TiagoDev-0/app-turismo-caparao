@@ -1,15 +1,14 @@
 import { useMemo } from "react";
-import { router } from "expo-router";
-import TelaGradiente from "../components/ui/TelaGradiente";
-import CabecalhoSecao from "../components/ui/CabecalhoSecao";
-import ListaLocais from "../components/ListaLocais";
-import { useLocais } from "../hooks/useLocais";
-import { useFavoritos } from "../hooks/useFavoritos";
-import { buscarLocais } from "../services/locaisService";
+import TelaGradiente from "../../components/ui/TelaGradiente";
+import CabecalhoSecao from "../../components/ui/CabecalhoSecao";
+import ListaLocais from "../../components/ListaLocais";
+import { useLocais } from "../../hooks/useLocais";
+import { useFavoritos } from "../../hooks/useFavoritos";
+import { buscarLocaisComFallback } from "../../services/locaisComFallback";
 
 export default function FavoritosScreen() {
   const { locais, carregando, erro } = useLocais(
-    buscarLocais,
+    buscarLocaisComFallback,
     "Não foi possível carregar os locais."
   );
 
@@ -24,17 +23,17 @@ export default function FavoritosScreen() {
   }, [locais, favoritos, carregado]);
 
   return (
-    <TelaGradiente>
+    <TelaGradiente comAbas>
       <CabecalhoSecao
         titulo="Favoritos"
-        aoVoltar={() => router.back()}
+        subtitulo="Os lugares que você salvou para visitar"
       />
 
       <ListaLocais
         locais={locaisFavoritos}
         carregando={carregando || !carregado}
         erro={erro}
-        mensagemVazio="Você ainda não salvou nenhum local."
+        mensagemVazio="Você ainda não salvou nenhum local. Toque no coração de um atrativo para guardá-lo aqui."
       />
     </TelaGradiente>
   );

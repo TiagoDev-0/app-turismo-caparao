@@ -6,7 +6,7 @@ interface Props {
   locais: Local[];
 }
 
-// Versão nativa (iOS/Android) do mapa geral, usado em app/mapa.tsx.
+// Versão nativa (iOS/Android) do mapa geral, usado na aba Mapa.
 // Reaproveita os mesmos dados de `locais` já buscados pelo hook
 // useLocais existente — nenhuma chamada de API nova.
 export default function MapaTodosLocais({ locais }: Props) {
@@ -14,17 +14,27 @@ export default function MapaTodosLocais({ locais }: Props) {
     (local) => !isNaN(Number(local.latitude)) && !isNaN(Number(local.longitude))
   );
 
-  const regiaoInicial = pontosValidos[0]
-    ? {
-        latitude: Number(pontosValidos[0].latitude),
-        longitude: Number(pontosValidos[0].longitude),
-        latitudeDelta: 0.3,
-        longitudeDelta: 0.3,
-      }
-    : undefined;
+  // Região que enquadra TODOS os pontos (os locais do Caparaó se espalham
+  // por mais de uma cidade/estado, então centralizar no primeiro não basta).
+  let regiaoInicial;
+  if (pontosValidos.length > 0) {
+    const latitudes = pontosValidos.map((l) => Number(l.latitude));
+    const longitudes = pontosValidos.map((l) => Number(l.longitude));
+    const minLat = Math.min(...latitudes);
+    const maxLat = Math.max(...latitudes);
+    const minLon = Math.min(...longitudes);
+    const maxLon = Math.max(...longitudes);
+
+    regiaoInicial = {
+      latitude: (minLat + maxLat) / 2,
+      longitude: (minLon + maxLon) / 2,
+      latitudeDelta: Math.max((maxLat - minLat) * 1.5, 0.05),
+      longitudeDelta: Math.max((maxLon - minLon) * 1.5, 0.05),
+    };
+  }
 
   return (
-    <MapView style={{ flex: 1 }} initialRegion={regiaoInicial}>
+    <MapView style={{ flex: 1 }} initialRegion={regiaoInicial} userInterfaceStyle="dark">
       {pontosValidos.map((local) => (
         <Marker
           key={local.id}

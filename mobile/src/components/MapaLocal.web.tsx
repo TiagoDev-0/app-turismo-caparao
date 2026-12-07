@@ -1,4 +1,5 @@
-import { View, Text, Pressable, Linking } from "react-native";
+import { View, Text, Pressable, Linking, StyleSheet } from "react-native";
+import { colors, radius, spacing, typography } from "../theme";
 
 interface Props {
   latitude: number;
@@ -16,24 +17,36 @@ export default function MapaLocal({ latitude, longitude, titulo }: Props) {
   const url = `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`;
 
   return (
-    <View
-      style={{
-        width: "100%",
-        marginTop: 20,
-        padding: 20,
-        borderRadius: 12,
-        backgroundColor: "#f0f0f0",
-        alignItems: "center",
-      }}
-    >
-      <Text style={{ fontSize: 15, marginBottom: 10, textAlign: "center" }}>
+    <View style={styles.container}>
+      <Text style={styles.texto}>
         O mapa interativo está disponível apenas no aplicativo mobile.
       </Text>
-      <Pressable onPress={() => Linking.openURL(url)}>
-        <Text style={{ color: "#208AEF", fontWeight: "bold" }}>
-          Ver "{titulo}" no Google Maps
-        </Text>
+      <Pressable onPress={() => Linking.openURL(url)} accessibilityRole="link">
+        <Text style={styles.link}>Ver “{titulo}” no Google Maps</Text>
       </Pressable>
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+    marginTop: spacing.md + 4,
+    padding: spacing.lg - 4,
+    borderRadius: radius.lg,
+    backgroundColor: colors.superficie,
+    borderWidth: 1,
+    borderColor: colors.borda,
+    alignItems: "center",
+    gap: spacing.sm + 2,
+  },
+  texto: {
+    ...typography.corpo,
+    color: colors.texto.secundario,
+    textAlign: "center",
+  },
+  link: {
+    ...typography.corpoNegrito,
+    color: colors.primaria,
+  },
+});

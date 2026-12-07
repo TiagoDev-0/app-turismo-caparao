@@ -32,10 +32,10 @@ export default function ListaLocais({
       renderItem={({ item }) => <CardLocal local={item} />}
       contentContainerStyle={styles.conteudo}
       ListHeaderComponent={
-        erro ? <Text style={styles.erro}>{erro}</Text> : null
+        erro ? <Text style={styles.erro}>{erro}</Text> : undefined
       }
       ListEmptyComponent={
-        !erro ? <Text style={styles.vazio}>{mensagemVazio}</Text> : null
+        !erro ? <Text style={styles.vazio}>{mensagemVazio}</Text> : undefined
       }
       showsVerticalScrollIndicator={false}
     />

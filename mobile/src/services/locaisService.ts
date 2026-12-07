@@ -7,25 +7,38 @@ import { Categoria, NomeCategoriaRota } from "../types/Categoria";
 // mais `api.get(...)` diretamente — elas chamam estas funções.
 // Isso facilita, por exemplo, trocar de Axios para outra lib no futuro
 // sem precisar tocar em nenhuma tela.
+//
+// `opcoes.timeout` (ms) é opcional e sobrescreve o timeout padrão de
+// services/api.ts apenas naquela chamada.
 
-export async function buscarLocais(): Promise<Local[]> {
-  const { data } = await api.get<Local[]>("/locais");
+interface OpcoesRequisicao {
+  timeout?: number;
+}
+
+export async function buscarLocais(opcoes?: OpcoesRequisicao): Promise<Local[]> {
+  const { data } = await api.get<Local[]>("/locais", opcoes);
   return data;
 }
 
 export async function buscarLocaisPorCategoria(
-  nomeRota: NomeCategoriaRota
+  nomeRota: NomeCategoriaRota,
+  opcoes?: OpcoesRequisicao
 ): Promise<Local[]> {
-  const { data } = await api.get<Local[]>(`/locais/${nomeRota}`);
+  const { data } = await api.get<Local[]>(`/locais/${nomeRota}`, opcoes);
   return data;
 }
 
-export async function buscarLocalPorId(id: string | number): Promise<Local> {
-  const { data } = await api.get<Local>(`/locais/${id}`);
+export async function buscarLocalPorId(
+  id: string | number,
+  opcoes?: OpcoesRequisicao
+): Promise<Local> {
+  const { data } = await api.get<Local>(`/locais/${id}`, opcoes);
   return data;
 }
 
-export async function buscarCategorias(): Promise<Categoria[]> {
-  const { data } = await api.get<Categoria[]>("/locais/categorias");
+export async function buscarCategorias(
+  opcoes?: OpcoesRequisicao
+): Promise<Categoria[]> {
+  const { data } = await api.get<Categoria[]>("/locais/categorias", opcoes);
   return data;
 }

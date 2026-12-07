@@ -4,16 +4,22 @@ import { colors, spacing, typography } from "../../theme";
 
 interface Props {
   titulo: string;
-  aoVoltar: () => void;
+  subtitulo?: string;
+  // Sem `aoVoltar` (telas das abas) o botão de voltar não é exibido.
+  aoVoltar?: () => void;
 }
 
-// Usado nas 4 telas de categoria: seta de voltar + título da seção,
-// logo abaixo do CabecalhoApp.
-export default function CabecalhoSecao({ titulo, aoVoltar }: Props) {
+// Título de seção usado nas telas de categoria e nas telas das abas.
+export default function CabecalhoSecao({ titulo, subtitulo, aoVoltar }: Props) {
   return (
     <View style={styles.container}>
-      <BotaoVoltar aoPressionar={aoVoltar} />
-      <Text style={styles.titulo}>{titulo}</Text>
+      {aoVoltar && <BotaoVoltar aoPressionar={aoVoltar} />}
+      <View style={styles.textos}>
+        <Text style={styles.titulo} accessibilityRole="header">
+          {titulo}
+        </Text>
+        {subtitulo ? <Text style={styles.subtitulo}>{subtitulo}</Text> : null}
+      </View>
     </View>
   );
 }
@@ -22,13 +28,21 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    gap: spacing.sm,
+    gap: spacing.sm + 4,
     paddingHorizontal: spacing.md,
-    marginTop: spacing.md,
-    marginBottom: spacing.sm,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.sm,
+  },
+  textos: {
+    flex: 1,
   },
   titulo: {
     ...typography.titulo2,
     color: colors.texto.sobreGradiente,
+  },
+  subtitulo: {
+    ...typography.legenda,
+    color: colors.texto.secundario,
+    marginTop: 2,
   },
 });
