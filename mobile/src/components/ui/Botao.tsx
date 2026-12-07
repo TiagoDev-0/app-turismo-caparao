@@ -37,7 +37,7 @@ export default function Botao({
       {carregando ? (
         <ActivityIndicator
           size="small"
-          color={preenchido ? colors.superficie : colors.primaria}
+          color={preenchido ? colors.texto.sobrePrimaria : colors.primaria}
         />
       ) : (
         <>
@@ -45,7 +45,7 @@ export default function Botao({
             <Ionicons
               name={icone}
               size={16}
-              color={preenchido ? colors.superficie : colors.primaria}
+              color={preenchido ? colors.texto.sobrePrimaria : colors.primaria}
             />
           )}
           <Text style={[styles.texto, preenchido ? styles.textoPreenchido : styles.textoContorno]}>
@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     ...typography.corpoNegrito,
   },
   textoPreenchido: {
-    color: colors.superficie,
+    color: colors.texto.sobrePrimaria,
   },
   textoContorno: {
     color: colors.primaria,

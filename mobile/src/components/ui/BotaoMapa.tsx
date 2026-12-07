@@ -1,23 +1,30 @@
 import { Pressable, Text, View, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import { router } from "expo-router";
-import { colors, spacing, radius, typography, shadowCard } from "../../theme";
+import { colors, spacing, radius, typography } from "../../theme";
 
-// Banner "Ver mapa" da Home. Navega para a tela /mapa (nova rota de
-// apresentação, sem endpoint novo — reaproveita buscarLocais() já
-// existente para plotar todos os pontos).
+// Seção "Mapa" da Home. Leva à aba /mapa (reaproveita os mesmos dados
+// de locais — nenhum endpoint novo).
 export default function BotaoMapa() {
   return (
-    <Pressable
-      onPress={() => router.push("/mapa")}
-      style={[styles.container, shadowCard]}
-    >
-      <View style={styles.iconeArea}>
-        <Ionicons name="map-outline" size={20} color={colors.superficie} />
+    <View style={styles.container}>
+      <View style={styles.textos}>
+        <Text style={styles.titulo} accessibilityRole="header">
+          Mapa
+        </Text>
+        <Text style={styles.subtitulo}>Explore os locais próximos</Text>
       </View>
-      <Text style={styles.texto}>Ver mapa com todos os locais</Text>
-      <Ionicons name="chevron-forward" size={18} color={colors.superficie} />
-    </Pressable>
+
+      <Pressable
+        onPress={() => router.push("/mapa")}
+        accessibilityRole="button"
+        accessibilityLabel="Acessar mapa"
+        style={({ pressed }) => [styles.botao, pressed && styles.pressionado]}
+      >
+        <Ionicons name="location" size={16} color={colors.texto.sobreGradiente} />
+        <Text style={styles.botaoTexto}>Acessar mapa</Text>
+      </Pressable>
+    </View>
   );
 }
 
@@ -25,25 +32,43 @@ const styles = StyleSheet.create({
   container: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: colors.secundaria,
-    marginHorizontal: spacing.md,
-    marginTop: spacing.md,
-    paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.sm,
-    borderRadius: radius.lg,
+    justifyContent: "space-between",
     gap: spacing.sm,
+    marginHorizontal: spacing.md,
+    marginTop: spacing.lg,
+    paddingTop: spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: colors.borda,
   },
-  iconeArea: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.md,
-    backgroundColor: "rgba(255,255,255,0.2)",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  texto: {
-    ...typography.corpoNegrito,
-    color: colors.texto.sobreGradiente,
+  textos: {
     flex: 1,
+  },
+  titulo: {
+    ...typography.titulo3,
+    color: colors.texto.sobreGradiente,
+  },
+  subtitulo: {
+    ...typography.legenda,
+    color: colors.texto.secundario,
+    marginTop: 2,
+  },
+  botao: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 6,
+    paddingVertical: 10,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.borda,
+    backgroundColor: colors.superficie,
+  },
+  botaoTexto: {
+    ...typography.corpoNegrito,
+    fontSize: 14,
+    color: colors.texto.sobreGradiente,
+  },
+  pressionado: {
+    opacity: 0.7,
   },
 });

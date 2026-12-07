@@ -11,7 +11,7 @@ import ImagemDestaque from "../../components/detalhe/ImagemDestaque";
 import AcoesDetalhe from "../../components/detalhe/AcoesDetalhe";
 import MetaInfoDetalhe from "../../components/detalhe/MetaInfoDetalhe";
 import Avaliacao from "../../components/ui/Avaliacao";
-import { colors, spacing, typography } from "../../theme";
+import { colors, radius, spacing, typography } from "../../theme";
 import { calcularDistanciaKm } from "../../utils/distancia";
 
 export default function Detalhes() {
@@ -64,8 +64,8 @@ export default function Detalhes() {
 
   return (
     <View style={styles.tela}>
-      <ScrollView bounces={false}>
-        <ImagemDestaque uri={local.imagem} aoVoltar={() => router.back()} />
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
+        <ImagemDestaque local={local} aoVoltar={() => router.back()} />
 
         <View style={styles.conteudo}>
           <View style={styles.linhaTitulo}>
@@ -84,6 +84,12 @@ export default function Detalhes() {
           <MetaInfoDetalhe local={local} distanciaKm={distanciaKm} />
 
           <Text style={styles.descricao}>{local.descricao}</Text>
+
+          {local.demo && (
+            <Text style={styles.avisoDemo}>
+              Conteúdo ilustrativo de demonstração.
+            </Text>
+          )}
 
           {coordenadasValidas ? (
             <View style={styles.mapaContainer}>
@@ -106,10 +112,15 @@ export default function Detalhes() {
 const styles = StyleSheet.create({
   tela: {
     flex: 1,
-    backgroundColor: colors.superficie,
+    backgroundColor: colors.fundo,
   },
+  // Painel que sobe sobre a foto, com cantos arredondados no topo.
   conteudo: {
     padding: spacing.lg,
+    marginTop: -spacing.lg,
+    borderTopLeftRadius: radius.xl + 4,
+    borderTopRightRadius: radius.xl + 4,
+    backgroundColor: colors.fundo,
   },
   linhaTitulo: {
     flexDirection: "row",
@@ -132,6 +143,12 @@ const styles = StyleSheet.create({
     color: colors.texto.primario,
     lineHeight: 24,
     marginTop: spacing.lg,
+  },
+  avisoDemo: {
+    ...typography.legenda,
+    color: colors.texto.secundario,
+    marginTop: spacing.sm,
+    fontStyle: "italic",
   },
   mapaContainer: {
     marginTop: spacing.lg,

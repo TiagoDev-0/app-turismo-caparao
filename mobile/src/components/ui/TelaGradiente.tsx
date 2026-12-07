@@ -6,20 +6,28 @@ import { colors } from "../../theme";
 
 interface Props {
   children: ReactNode;
+  // Telas dentro da barra de abas: a barra já cuida da área segura
+  // inferior, então só reservamos o topo.
+  comAbas?: boolean;
 }
 
-// Wrapper de tela usado em Home, categorias e detalhes: aplica o
-// gradiente teal -> roxo de fundo (igual em todas as telas do protótipo)
-// e respeita a área segura do aparelho (notch, barra de status).
-export default function TelaGradiente({ children }: Props) {
+// Wrapper de tela: fundo azul-marinho em gradiente sutil e respeito à
+// área segura do aparelho (notch, barra de status). O nome foi mantido
+// porque todas as telas já o utilizam.
+export default function TelaGradiente({ children, comAbas = false }: Props) {
   return (
     <LinearGradient
       colors={[colors.gradiente.inicio, colors.gradiente.fim]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 0.3, y: 1 }}
+      start={{ x: 0.2, y: 0 }}
+      end={{ x: 0.6, y: 1 }}
       style={styles.gradiente}
     >
-      <SafeAreaView style={styles.area}>{children}</SafeAreaView>
+      <SafeAreaView
+        style={styles.area}
+        edges={comAbas ? ["top", "left", "right"] : ["top", "bottom", "left", "right"]}
+      >
+        {children}
+      </SafeAreaView>
     </LinearGradient>
   );
 }

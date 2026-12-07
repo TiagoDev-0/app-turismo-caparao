@@ -7,33 +7,45 @@ interface Props {
   sobreImagem?: boolean;
 }
 
-// Reutilizado em duas situações: seta de voltar simples (telas de
-// categoria) e seta flutuante sobre a imagem grande (tela de detalhes).
+// Reutilizado em duas situações: botão de voltar nas telas de categoria
+// e botão flutuante sobre a foto grande da tela de detalhes.
 export default function BotaoVoltar({ aoPressionar, sobreImagem = false }: Props) {
   return (
     <Pressable
       onPress={aoPressionar}
-      style={[styles.base, sobreImagem && styles.flutuante]}
-      hitSlop={12}
+      hitSlop={10}
+      accessibilityRole="button"
+      accessibilityLabel="Voltar"
+      style={({ pressed }) => [
+        styles.base,
+        sobreImagem ? styles.sobreImagem : styles.simples,
+        pressed && styles.pressionado,
+      ]}
     >
-      <Ionicons
-        name="arrow-back"
-        size={20}
-        color={sobreImagem ? colors.texto.primario : colors.texto.sobreGradiente}
-      />
+      <Ionicons name="arrow-back" size={20} color={colors.texto.sobreGradiente} />
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   base: {
-    width: 36,
-    height: 36,
+    width: 40,
+    height: 40,
+    borderRadius: radius.pill,
     alignItems: "center",
     justifyContent: "center",
   },
-  flutuante: {
+  simples: {
     backgroundColor: colors.superficie,
-    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: colors.borda,
+  },
+  sobreImagem: {
+    backgroundColor: "rgba(7,17,31,0.55)",
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.18)",
+  },
+  pressionado: {
+    opacity: 0.7,
   },
 });

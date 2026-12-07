@@ -14,3 +14,8 @@ export const radius = {
   xl: 24,
   pill: 999,
 };
+
+// Largura máxima do conteúdo. No celular não tem efeito; no navegador
+// (expo start --web) mantém a interface como uma coluna de app móvel
+// em vez de esticar os cards pela tela inteira.
+export const larguraMaximaApp = 520;

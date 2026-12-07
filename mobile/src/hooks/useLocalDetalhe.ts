@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Local } from "../types/Local";
-import { buscarLocalPorId } from "../services/locaisService";
+import { buscarLocalPorIdComFallback } from "../services/locaisComFallback";
 
 interface ResultadoUseLocalDetalhe {
   local: Local | null;
@@ -30,7 +30,7 @@ export function useLocalDetalhe(
       setErro(null);
 
       try {
-        const dados = await buscarLocalPorId(localId);
+        const dados = await buscarLocalPorIdComFallback(localId);
 
         if (ativo) {
           setLocal(dados);
